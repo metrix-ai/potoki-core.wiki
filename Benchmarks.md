@@ -2,7 +2,7 @@
 
 ### * v2.2.8.1:
 
-```haskel
+```haskell
 benchmarked Transform Choice --> 1000000/natural
 time                 14.17 ms   (11.76 ms .. 16.39 ms)
                      0.871 R²   (0.782 R² .. 0.937 R²)
