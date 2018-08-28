@@ -102,3 +102,49 @@ time                 146.1 ns   (127.5 ns .. 163.1 ns)
 mean                 141.1 ns   (134.6 ns .. 152.7 ns)
 std dev              29.23 ns   (17.37 ns .. 52.63 ns)
 variance introduced by outliers: 87% (severely inflated)
+```
+
+### branch Active-produce :
+
+```haskell
+benchmarked Transform Choice --> 1000000/natural
+time                 22.90 ms   (18.45 ms .. 27.51 ms)
+                     0.868 R²   (0.761 R² .. 0.954 R²)
+mean                 18.21 ms   (16.74 ms .. 20.27 ms)
+std dev              4.277 ms   (3.393 ms .. 6.320 ms)
+variance introduced by outliers: 85% (severely inflated)
+                           
+benchmarked Transform Choice --> 1000000/left'(succ)
+time                 59.29 ms   (47.13 ms .. 77.76 ms)
+                     0.877 R²   (0.755 R² .. 0.981 R²)
+mean                 67.80 ms   (62.02 ms .. 75.63 ms)
+std dev              12.87 ms   (10.13 ms .. 17.63 ms)
+variance introduced by outliers: 65% (severely inflated)
+                           
+benchmarked Transform Choice --> 1000000/right'(succ)
+time                 21.02 ms   (17.03 ms .. 24.90 ms)
+                     0.882 R²   (0.793 R² .. 0.954 R²)
+mean                 19.58 ms   (18.31 ms .. 21.20 ms)
+std dev              3.353 ms   (2.894 ms .. 4.329 ms)
+variance introduced by outliers: 70% (severely inflated)
+                           
+benchmarked Transform Strong --> 1000000/natural
+time                 55.73 ms   (30.77 ms .. 78.43 ms)
+                     0.672 R²   (0.485 R² .. 0.872 R²)
+mean                 47.14 ms   (40.66 ms .. 56.71 ms)
+std dev              15.72 ms   (11.52 ms .. 21.62 ms)
+variance introduced by outliers: 92% (severely inflated)
+                           
+benchmarked Transform Strong --> 1000000/first'(succ)
+time                 28.94 ms   (9.346 ms .. 43.83 ms)
+                     0.561 R²   (0.095 R² .. 0.887 R²)
+mean                 48.28 ms   (40.16 ms .. 70.82 ms)
+std dev              33.54 ms   (17.80 ms .. 50.18 ms)
+variance introduced by outliers: 94% (severely inflated)
+                           
+benchmarked Transform Strong --> 1000000/second'(succ)
+time                 55.88 ms   (37.95 ms .. 77.33 ms)
+                     0.800 R²   (0.514 R² .. 0.949 R²)
+mean                 48.30 ms   (40.46 ms .. 58.06 ms)
+std dev              16.70 ms   (13.50 ms .. 21.74 ms)
+variance introduced by outliers: 91% (severely inflated)
