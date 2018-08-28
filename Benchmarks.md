@@ -4,104 +4,101 @@
 
 ```haskell
 benchmarked Transform Choice --> 1000000/natural
-time                 14.17 ms   (11.76 ms .. 16.39 ms)
-                     0.871 R²   (0.782 R² .. 0.937 R²)
-mean                 11.51 ms   (10.62 ms .. 12.41 ms)
-std dev              2.272 ms   (1.766 ms .. 2.786 ms)
-variance introduced by outliers: 79% (severely inflated)
-                                 
+time                 9.543 ms   (9.404 ms .. 9.661 ms)
+                     0.999 R²   (0.998 R² .. 1.000 R²)
+mean                 9.394 ms   (9.347 ms .. 9.441 ms)
+std dev              120.2 μs   (86.36 μs .. 158.2 μs)
+
 benchmarked Transform Choice --> 1000000/left'(succ)
-time                 46.94 ms   (35.94 ms .. 59.90 ms)
-                     0.894 R²   (0.779 R² .. 0.979 R²)
-mean                 59.49 ms   (54.85 ms .. 66.61 ms)
-std dev              11.49 ms   (6.917 ms .. 16.96 ms)
-variance introduced by outliers: 65% (severely inflated)
-                                 
+time                 64.40 ms   (53.23 ms .. 77.79 ms)
+                     0.933 R²   (0.875 R² .. 0.996 R²)
+mean                 54.55 ms   (52.06 ms .. 61.94 ms)
+std dev              7.196 ms   (2.694 ms .. 12.35 ms)
+variance introduced by outliers: 48% (moderately inflated)
+
 benchmarked Transform Choice --> 1000000/right'(succ)
-time                 31.20 ms   (27.90 ms .. 34.31 ms)
-                     0.939 R²   (0.833 R² .. 0.989 R²)
-mean                 33.75 ms   (32.19 ms .. 36.51 ms)
-std dev              4.542 ms   (2.418 ms .. 7.275 ms)
-variance introduced by outliers: 52% (severely inflated)
-                                 
+time                 28.94 ms   (25.69 ms .. 34.62 ms)
+                     0.937 R²   (0.884 R² .. 0.993 R²)
+mean                 26.98 ms   (25.73 ms .. 28.55 ms)
+std dev              3.008 ms   (1.583 ms .. 4.095 ms)
+variance introduced by outliers: 45% (moderately inflated)
+
 benchmarked Transform Strong --> 1000000/natural
-time                 45.02 ms   (36.64 ms .. 54.73 ms)
-                     0.918 R²   (0.832 R² .. 0.985 R²)
-mean                 43.17 ms   (40.73 ms .. 45.79 ms)
-std dev              5.160 ms   (3.355 ms .. 7.968 ms)
-variance introduced by outliers: 44% (moderately inflated)
-                                 
-benchmarking Transform Strong --> 1000000/first'(succ) ... took 6.667 s, total 56 iterations
+time                 27.66 ms   (25.62 ms .. 30.17 ms)
+                     0.972 R²   (0.932 R² .. 0.998 R²)
+mean                 27.82 ms   (26.86 ms .. 29.25 ms)
+std dev              2.243 ms   (866.0 μs .. 3.192 ms)
+variance introduced by outliers: 27% (moderately inflated)
+
 benchmarked Transform Strong --> 1000000/first'(succ)
-time                 77.02 ms   (53.27 ms .. 103.6 ms)
-                     0.877 R²   (0.664 R² .. 0.979 R²)
-mean                 104.6 ms   (90.70 ms .. 122.9 ms)
-std dev              27.03 ms   (15.70 ms .. 36.17 ms)
-variance introduced by outliers: 79% (severely inflated)
-                                 
-benchmarking Transform Strong --> 1000000/second'(succ) ... took 8.739 s, total 56 iterations
+time                 58.25 ms   (54.94 ms .. 62.49 ms)
+                     0.994 R²   (0.988 R² .. 1.000 R²)
+mean                 57.29 ms   (56.40 ms .. 58.60 ms)
+std dev              1.793 ms   (983.1 μs .. 2.505 ms)
+
+benchmarking Transform Strong --> 1000000/second'(succ) ... took 6.827 s, total 56 iterations
 benchmarked Transform Strong --> 1000000/second'(succ)
-time                 121.4 ms   (103.0 ms .. 139.9 ms)
-                     0.962 R²   (0.923 R² .. 0.994 R²)
-mean                 139.2 ms   (130.4 ms .. 151.9 ms)
-std dev              16.61 ms   (10.61 ms .. 23.76 ms)
-variance introduced by outliers: 38% (moderately inflated)
-                                 
+time                 110.2 ms   (93.49 ms .. 127.4 ms)
+                     0.962 R²   (0.899 R² .. 0.998 R²)
+mean                 100.5 ms   (95.22 ms .. 107.8 ms)
+std dev              10.37 ms   (6.370 ms .. 13.45 ms)
+variance introduced by outliers: 29% (moderately inflated)
+
 benchmarked Produce/Produce monad --> 1000
-time                 13.67 ms   (11.29 ms .. 15.65 ms)
-                     0.866 R²   (0.787 R² .. 0.927 R²)
-mean                 13.51 ms   (12.25 ms .. 14.65 ms)
-std dev              2.900 ms   (2.539 ms .. 3.464 ms)
-variance introduced by outliers: 84% (severely inflated)
-                                 
+time                 10.94 ms   (9.648 ms .. 12.43 ms)
+                     0.883 R²   (0.807 R² .. 0.948 R²)
+mean                 10.02 ms   (9.562 ms .. 10.68 ms)
+std dev              1.632 ms   (1.137 ms .. 2.062 ms)
+variance introduced by outliers: 74% (severely inflated)
+
 benchmarked Produce/Produce List --> 10000
-time                 219.3 μs   (181.4 μs .. 266.3 μs)
-                     0.854 R²   (0.806 R² .. 0.912 R²)
-mean                 219.8 μs   (206.6 μs .. 230.6 μs)
-std dev              41.18 μs   (35.95 μs .. 49.01 μs)
-variance introduced by outliers: 86% (severely inflated)
-                                 
-benchmarked Produce/Produce Vector --> 10000
-time                 228.5 μs   (187.3 μs .. 282.2 μs)
-                     0.812 R²   (0.742 R² .. 0.900 R²)
-mean                 213.9 μs   (197.4 μs .. 241.8 μs)
-std dev              64.52 μs   (44.05 μs .. 112.3 μs)
-variance introduced by outliers: 94% (severely inflated)
-                                 
-benchmarked Produce/produceAlternative --> 10000
-time                 1.034 ms   (899.4 μs .. 1.164 ms)
-                     0.924 R²   (0.892 R² .. 0.959 R²)
-mean                 1.129 ms   (1.083 ms .. 1.197 ms)
-std dev              191.1 μs   (138.5 μs .. 275.8 μs)
-variance introduced by outliers: 83% (severely inflated)
-                                 
-benchmarked Consume/Consume List --> 10000
-time                 702.2 μs   (617.7 μs .. 797.8 μs)
-                     0.909 R²   (0.875 R² .. 0.944 R²)
-mean                 716.6 μs   (676.6 μs .. 780.4 μs)
-std dev              153.7 μs   (115.8 μs .. 224.3 μs)
-variance introduced by outliers: 90% (severely inflated)
-                                 
-benchmarked Consume/Consume Vector --> 10000
-time                 2.777 ms   (2.413 ms .. 3.050 ms)
-                     0.938 R²   (0.916 R² .. 0.960 R²)
-mean                 2.869 ms   (2.768 ms .. 3.056 ms)
-std dev              422.1 μs   (312.4 μs .. 663.2 μs)
-variance introduced by outliers: 77% (severely inflated)
-                                 
-benchmarked Consume/Consume apConcurrently --> 10000
-time                 5.657 ms   (3.999 ms .. 7.478 ms)
-                     0.703 R²   (0.567 R² .. 0.851 R²)
-mean                 6.514 ms   (5.995 ms .. 6.997 ms)
-std dev              1.594 ms   (1.353 ms .. 1.879 ms)
-variance introduced by outliers: 91% (severely inflated)
-                                 
-benchmarked Consume/Consume Choice right' --> 10000
-time                 146.1 ns   (127.5 ns .. 163.1 ns)
-                     0.928 R²   (0.900 R² .. 0.962 R²)
-mean                 141.1 ns   (134.6 ns .. 152.7 ns)
-std dev              29.23 ns   (17.37 ns .. 52.63 ns)
+time                 225.7 μs   (194.4 μs .. 262.8 μs)
+                     0.889 R²   (0.852 R² .. 0.936 R²)
+mean                 173.8 μs   (163.7 μs .. 185.9 μs)
+std dev              35.19 μs   (24.26 μs .. 42.34 μs)
 variance introduced by outliers: 87% (severely inflated)
+
+benchmarked Produce/Produce Vector --> 10000
+time                 228.9 μs   (191.8 μs .. 268.7 μs)
+                     0.875 R²   (0.780 R² .. 0.959 R²)
+mean                 258.9 μs   (243.1 μs .. 267.5 μs)
+std dev              39.74 μs   (30.78 μs .. 50.96 μs)
+variance introduced by outliers: 79% (severely inflated)
+
+benchmarked Produce/produceAlternative --> 10000
+time                 735.4 μs   (714.3 μs .. 756.0 μs)
+                     0.996 R²   (0.995 R² .. 0.998 R²)
+mean                 733.8 μs   (728.0 μs .. 740.2 μs)
+std dev              20.35 μs   (16.51 μs .. 28.37 μs)
+variance introduced by outliers: 13% (moderately inflated)
+
+benchmarked Consume/Consume List --> 10000
+time                 527.7 μs   (502.2 μs .. 548.5 μs)
+                     0.993 R²   (0.990 R² .. 0.997 R²)
+mean                 508.2 μs   (502.4 μs .. 516.2 μs)
+std dev              24.74 μs   (19.22 μs .. 33.57 μs)
+variance introduced by outliers: 28% (moderately inflated)
+
+benchmarked Consume/Consume Vector --> 10000
+time                 2.174 ms   (2.076 ms .. 2.266 ms)
+                     0.986 R²   (0.980 R² .. 0.992 R²)
+mean                 2.269 ms   (2.219 ms .. 2.316 ms)
+std dev              165.9 μs   (149.9 μs .. 190.7 μs)
+variance introduced by outliers: 46% (moderately inflated)
+
+benchmarked Consume/Consume apConcurrently --> 10000
+time                 4.778 ms   (4.444 ms .. 5.266 ms)
+                     0.975 R²   (0.961 R² .. 0.991 R²)
+mean                 5.199 ms   (5.083 ms .. 5.357 ms)
+std dev              440.4 μs   (293.7 μs .. 664.2 μs)
+variance introduced by outliers: 51% (severely inflated)
+
+benchmarked Consume/Consume Choice right' --> 10000
+time                 125.2 ns   (113.5 ns .. 136.2 ns)
+                     0.962 R²   (0.940 R² .. 0.986 R²)
+mean                 137.2 ns   (133.3 ns .. 139.6 ns)
+std dev              9.926 ns   (6.705 ns .. 13.44 ns)
+variance introduced by outliers: 45% (moderately inflated)
 ```
 
 ### branch Active-produce :
