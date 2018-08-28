@@ -1,3 +1,9 @@
+# Instance: 
+c5.xlarge
+# AMI
+ami id: ami-0fb5e8a83ab425089
+
+
 # Version potoki-core:
 
 ### * v2.2.8.1:
