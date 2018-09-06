@@ -108,301 +108,271 @@ variance introduced by outliers: 45% (moderately inflated)
 ```
 ### v2.2.13.1:
 ```haskell
-benchmarked Produce/list by length/100
-time                 25.64 ns   (24.71 ns .. 26.39 ns)
-                     0.981 R²   (0.959 R² .. 0.992 R²)
-mean                 22.35 ns   (21.21 ns .. 23.43 ns)
-std dev              3.622 ns   (2.968 ns .. 5.272 ns)
-variance introduced by outliers: 81% (severely inflated)
-
-benchmarked Produce/list by length/10000
-time                 17.90 ns   (16.52 ns .. 19.80 ns)
-                     0.935 R²   (0.911 R² .. 0.963 R²)
-mean                 22.83 ns   (22.02 ns .. 23.52 ns)
-std dev              2.719 ns   (2.188 ns .. 3.072 ns)
-variance introduced by outliers: 72% (severely inflated)
-
-benchmarked Produce/list by length/1000000
-time                 22.39 ns   (20.13 ns .. 24.59 ns)
-                     0.938 R²   (0.906 R² .. 0.967 R²)
-mean                 20.85 ns   (19.96 ns .. 22.24 ns)
-std dev              3.923 ns   (2.939 ns .. 6.256 ns)
-variance introduced by outliers: 85% (severely inflated)
-
-benchmarked Produce/vector by length/100
-time                 28.90 ns   (25.88 ns .. 32.21 ns)
-                     0.913 R²   (0.878 R² .. 0.949 R²)
-mean                 28.11 ns   (26.65 ns .. 29.80 ns)
-std dev              5.162 ns   (4.441 ns .. 5.949 ns)
-variance introduced by outliers: 85% (severely inflated)
-
-benchmarked Produce/vector by length/10000
-time                 32.39 ns   (27.64 ns .. 35.90 ns)
-                     0.918 R²   (0.846 R² .. 0.977 R²)
-mean                 30.61 ns   (29.09 ns .. 32.10 ns)
-std dev              4.833 ns   (4.247 ns .. 5.178 ns)
+benchmarked Transform Choice --> 1000000/natural
+time                 21.04 ms   (15.60 ms .. 25.37 ms)
+                     0.820 R²   (0.666 R² .. 0.909 R²)
+mean                 24.05 ms   (21.83 ms .. 26.68 ms)
+std dev              5.311 ms   (4.008 ms .. 6.311 ms)
 variance introduced by outliers: 78% (severely inflated)
 
-benchmarked Produce/vector by length/1000000
-time                 31.76 ns   (27.53 ns .. 35.34 ns)
-                     0.918 R²   (0.875 R² .. 0.964 R²)
-mean                 28.51 ns   (27.16 ns .. 30.00 ns)
-std dev              4.841 ns   (4.496 ns .. 5.164 ns)
-variance introduced by outliers: 81% (severely inflated)
+benchmarked Transform Choice --> 1000000/left'(succ)
+time                 62.98 ms   (53.46 ms .. 71.23 ms)
+                     0.939 R²   (0.867 R² .. 0.983 R²)
+mean                 67.03 ms   (62.88 ms .. 74.80 ms)
+std dev              10.13 ms   (6.492 ms .. 16.09 ms)
+variance introduced by outliers: 56% (severely inflated)
 
-benchmarked Consume/unit by length/100
-time                 18.99 ns   (15.53 ns .. 21.63 ns)
-                     0.911 R²   (0.885 R² .. 0.956 R²)
-mean                 21.34 ns   (20.15 ns .. 24.27 ns)
-std dev              5.464 ns   (3.031 ns .. 11.59 ns)
-variance introduced by outliers: 92% (severely inflated)
+benchmarked Transform Choice --> 1000000/right'(succ)
+time                 49.12 ms   (41.34 ms .. 56.37 ms)
+                     0.904 R²   (0.790 R² .. 0.982 R²)
+mean                 50.05 ms   (44.90 ms .. 54.47 ms)
+std dev              9.278 ms   (7.538 ms .. 11.13 ms)
+variance introduced by outliers: 70% (severely inflated)
 
-benchmarked Consume/unit by length/10000
-time                 18.95 ns   (16.84 ns .. 20.80 ns)
-                     0.923 R²   (0.886 R² .. 0.961 R²)
-mean                 22.87 ns   (21.94 ns .. 24.19 ns)
-std dev              3.595 ns   (2.459 ns .. 6.159 ns)
+benchmarked Transform Strong --> 1000000/natural
+time                 45.22 ms   (37.76 ms .. 56.80 ms)
+                     0.895 R²   (0.804 R² .. 0.962 R²)
+mean                 46.18 ms   (42.23 ms .. 50.61 ms)
+std dev              8.562 ms   (6.757 ms .. 10.41 ms)
+variance introduced by outliers: 72% (severely inflated)
+
+benchmarked Transform Strong --> 1000000/first'(succ)
+time                 96.03 ms   (79.55 ms .. 120.7 ms)
+                     0.922 R²   (0.858 R² .. 0.977 R²)
+mean                 74.57 ms   (68.65 ms .. 86.48 ms)
+std dev              15.00 ms   (8.520 ms .. 18.82 ms)
+variance introduced by outliers: 62% (severely inflated)
+
+benchmarking Transform Strong --> 1000000/second'(succ) ... took 6.961 s, total 56 iterations
+benchmarked Transform Strong --> 1000000/second'(succ)
+time                 142.1 ms   (129.8 ms .. 156.2 ms)
+                     0.978 R²   (0.947 R² .. 0.995 R²)
+mean                 118.6 ms   (104.3 ms .. 129.4 ms)
+std dev              20.79 ms   (15.81 ms .. 25.27 ms)
+variance introduced by outliers: 58% (severely inflated)
+
+benchmarked produceAndConsume/list unit
+time                 21.13 ns   (18.98 ns .. 23.80 ns)
+                     0.921 R²   (0.887 R² .. 0.957 R²)
+mean                 20.04 ns   (19.06 ns .. 21.12 ns)
+std dev              3.111 ns   (2.760 ns .. 3.316 ns)
 variance introduced by outliers: 79% (severely inflated)
 
-benchmarked Consume/unit by length/1000000
-time                 23.07 ns   (20.31 ns .. 25.59 ns)
-                     0.943 R²   (0.907 R² .. 0.984 R²)
-mean                 21.59 ns   (20.68 ns .. 23.32 ns)
-std dev              4.296 ns   (3.060 ns .. 6.912 ns)
-variance introduced by outliers: 86% (severely inflated)
+benchmarking produceAndConsume/list list ... took 12.15 s, total 56 iterations
+benchmarked produceAndConsume/list list
+time                 210.4 ms   (205.7 ms .. 219.1 ms)
+                     0.999 R²   (0.997 R² .. 1.000 R²)
+mean                 226.1 ms   (219.8 ms .. 243.2 ms)
+std dev              17.66 ms   (3.571 ms .. 29.25 ms)
+variance introduced by outliers: 19% (moderately inflated)
 
-benchmarked Consume/count by length/100
-time                 1.892 μs   (1.495 μs .. 2.262 μs)
-                     0.843 R²   (0.806 R² .. 0.914 R²)
-mean                 1.921 μs   (1.794 μs .. 2.036 μs)
-std dev              421.0 ns   (377.4 ns .. 460.1 ns)
+benchmarked Produce/list by length/100
+time                 2.179 μs   (1.953 μs .. 2.397 μs)
+                     0.935 R²   (0.900 R² .. 0.965 R²)
+mean                 1.622 μs   (1.518 μs .. 1.790 μs)
+std dev              440.9 ns   (349.9 ns .. 658.3 ns)
+variance introduced by outliers: 92% (severely inflated)
+
+benchmarked Produce/list by length/10000
+time                 166.1 μs   (143.2 μs .. 192.5 μs)
+                     0.858 R²   (0.795 R² .. 0.904 R²)
+mean                 149.1 μs   (139.8 μs .. 159.1 μs)
+std dev              33.24 μs   (27.18 μs .. 36.56 μs)
 variance introduced by outliers: 90% (severely inflated)
 
-benchmarked Consume/count by length/10000
-time                 135.6 μs   (122.6 μs .. 154.4 μs)
-                     0.824 R²   (0.740 R² .. 0.892 R²)
-mean                 189.5 μs   (176.5 μs .. 203.1 μs)
-std dev              43.78 μs   (40.93 μs .. 50.61 μs)
-variance introduced by outliers: 89% (severely inflated)
-
-benchmarked Consume/count by length/1000000
-time                 19.15 ms   (15.46 ms .. 23.17 ms)
-                     0.825 R²   (0.667 R² .. 0.938 R²)
-mean                 19.68 ms   (17.80 ms .. 21.26 ms)
-std dev              4.010 ms   (3.606 ms .. 4.435 ms)
-variance introduced by outliers: 80% (severely inflated)
-
-benchmarked Consume/list by length/100
-time                 2.523 μs   (2.215 μs .. 2.925 μs)
-                     0.846 R²   (0.787 R² .. 0.901 R²)
-mean                 3.231 μs   (3.007 μs .. 3.395 μs)
-std dev              664.4 ns   (619.2 ns .. 697.0 ns)
-variance introduced by outliers: 88% (severely inflated)
-
-benchmarked Consume/list by length/10000
-time                 505.9 μs   (487.6 μs .. 523.0 μs)
-                     0.991 R²   (0.986 R² .. 0.994 R²)
-mean                 496.4 μs   (488.2 μs .. 504.6 μs)
-std dev              28.73 μs   (24.02 μs .. 32.57 μs)
-variance introduced by outliers: 35% (moderately inflated)
-
-benchmarking Consume/list by length/1000000 ... took 11.44 s, total 56 iterations
-benchmarked Consume/list by length/1000000
-time                 201.5 ms   (196.6 ms .. 206.5 ms)
-                     0.999 R²   (0.999 R² .. 1.000 R²)
-mean                 212.7 ms   (206.4 ms .. 236.5 ms)
-std dev              17.57 ms   (2.269 ms .. 28.67 ms)
-variance introduced by outliers: 28% (moderately inflated)
-
-benchmarked Consume/fold (Foldl.sum) by length/100
-time                 2.383 μs   (2.129 μs .. 2.973 μs)
-                     0.842 R²   (0.786 R² .. 0.896 R²)
-mean                 2.293 μs   (2.148 μs .. 2.436 μs)
-std dev              481.8 ns   (390.3 ns .. 529.7 ns)
-variance introduced by outliers: 89% (severely inflated)
-
-benchmarked Consume/fold (Foldl.sum) by length/10000
-time                 254.9 μs   (214.3 μs .. 280.4 μs)
-                     0.901 R²   (0.841 R² .. 0.943 R²)
-mean                 253.9 μs   (238.8 μs .. 265.0 μs)
-std dev              48.98 μs   (43.95 μs .. 52.26 μs)
-variance introduced by outliers: 89% (severely inflated)
-
-benchmarked Consume/fold (Foldl.sum) by length/1000000
-time                 26.28 ms   (22.61 ms .. 30.45 ms)
-                     0.901 R²   (0.828 R² .. 0.969 R²)
-mean                 22.49 ms   (20.90 ms .. 24.41 ms)
-std dev              4.207 ms   (3.506 ms .. 5.085 ms)
+benchmarked Produce/list by length/1000000
+time                 18.47 ms   (15.41 ms .. 21.51 ms)
+                     0.909 R²   (0.869 R² .. 0.966 R²)
+mean                 13.97 ms   (13.16 ms .. 15.27 ms)
+std dev              2.396 ms   (1.442 ms .. 3.461 ms)
 variance introduced by outliers: 74% (severely inflated)
 
-benchmarked Transform/take by length/100
-time                 123.4 ns   (102.2 ns .. 144.0 ns)
-                     0.905 R²   (0.879 R² .. 0.957 R²)
-mean                 104.2 ns   (99.06 ns .. 113.3 ns)
-std dev              21.86 ns   (14.03 ns .. 32.81 ns)
-variance introduced by outliers: 87% (severely inflated)
+benchmarked Produce/vector by length/100
+time                 52.65 μs   (39.39 μs .. 68.73 μs)
+                     0.733 R²   (0.649 R² .. 0.871 R²)
+mean                 60.27 μs   (55.25 μs .. 66.39 μs)
+std dev              17.86 μs   (14.82 μs .. 19.78 μs)
+variance introduced by outliers: 94% (severely inflated)
 
-benchmarked Transform/take by length/10000
-time                 91.33 ns   (85.97 ns .. 101.1 ns)
-                     0.891 R²   (0.829 R² .. 0.942 R²)
-mean                 120.4 ns   (113.2 ns .. 128.6 ns)
-std dev              27.39 ns   (24.43 ns .. 34.11 ns)
-variance introduced by outliers: 91% (severely inflated)
+benchmarking Produce/vector by length/10000 ... took 28.95 s, total 56 iterations
+benchmarked Produce/vector by length/10000
+time                 540.4 ms   (476.4 ms .. 628.3 ms)
+                     0.961 R²   (0.906 R² .. 0.995 R²)
+mean                 514.2 ms   (477.5 ms .. 548.5 ms)
+std dev              60.45 ms   (44.94 ms .. 80.30 ms)
+variance introduced by outliers: 38% (moderately inflated)
 
-benchmarked Transform/take by length/1000000
-time                 92.54 ns   (83.07 ns .. 103.4 ns)
-                     0.862 R²   (0.797 R² .. 0.927 R²)
-mean                 113.5 ns   (106.6 ns .. 120.3 ns)
-std dev              23.65 ns   (21.15 ns .. 25.26 ns)
-variance introduced by outliers: 87% (severely inflated)
+benchmarking Produce/vector by length/1000000 ...
 ```
 
 ### branch Active-produce :
 
 ```haskell
-benchmarking Produce/list by length/100 ... took 14.32 s, total 3965703 iterations
-benchmarked Produce/list by length/100
-time                 253.2 ns   (240.8 ns .. 261.9 ns)
-                     0.996 R²   (0.988 R² .. 1.000 R²)
-mean                 252.9 ns   (251.7 ns .. 254.7 ns)
-std dev              2.541 ns   (1.491 ns .. 3.400 ns)
+benchmarked Transform Strong --> 1000000/natural
+time                 30.35 ms   (24.87 ms .. 34.77 ms)
+                     0.924 R²   (0.835 R² .. 0.993 R²)
+mean                 34.20 ms   (31.64 ms .. 39.15 ms)
+std dev              7.451 ms   (3.051 ms .. 10.63 ms)
+variance introduced by outliers: 75% (severely inflated)
 
-benchmarking Produce/list by length/10000 ... took 8.139 s, total 36391 iterations
+benchmarked Transform Strong --> 1000000/first'(succ)
+time                 32.69 ms   (28.83 ms .. 38.44 ms)
+                     0.892 R²   (0.786 R² .. 0.985 R²)
+mean                 30.27 ms   (28.42 ms .. 33.72 ms)
+std dev              5.148 ms   (2.074 ms .. 7.812 ms)
+variance introduced by outliers: 69% (severely inflated)
+
+benchmarked Transform Strong --> 1000000/second'(succ)
+time                 48.24 ms   (38.93 ms .. 56.08 ms)
+                     0.901 R²   (0.732 R² .. 0.995 R²)
+mean                 38.44 ms   (34.60 ms .. 42.73 ms)
+std dev              9.478 ms   (7.865 ms .. 9.996 ms)
+variance introduced by outliers: 79% (severely inflated)
+
+benchmarking Produce/list by length/100 ... took 12.79 s, total 873649 iterations
+benchmarked Produce/list by length/100
+time                 1.183 μs   (1.066 μs .. 1.274 μs)
+                     0.990 R²   (0.976 R² .. 0.997 R²)
+mean                 1.184 μs   (1.174 μs .. 1.194 μs)
+std dev              18.31 ns   (13.78 ns .. 23.30 ns)
+
+benchmarking Produce/list by length/10000 ... took 6.362 s, total 8231 iterations
 benchmarked Produce/list by length/10000
-time                 26.95 μs   (26.57 μs .. 27.68 μs)
-                     0.999 R²   (0.996 R² .. 1.000 R²)
-mean                 26.98 μs   (26.93 μs .. 27.10 μs)
-std dev              126.1 ns   (35.32 ns .. 190.0 ns)
+time                 107.6 μs   (84.63 μs .. 136.4 μs)
+                     0.936 R²   (0.882 R² .. 1.000 R²)
+mean                 118.3 μs   (116.1 μs .. 124.9 μs)
+std dev              5.446 μs   (551.0 ns .. 8.535 μs)
 
 benchmarked Produce/list by length/1000000
-time                 4.844 ms   (4.819 ms .. 4.858 ms)
-                     1.000 R²   (1.000 R² .. 1.000 R²)
-mean                 4.926 ms   (4.909 ms .. 4.944 ms)
-std dev              47.23 μs   (39.74 μs .. 58.09 μs)
+time                 11.43 ms   (10.57 ms .. 12.16 ms)
+                     0.916 R²   (0.758 R² .. 0.998 R²)
+mean                 11.88 ms   (11.46 ms .. 13.45 ms)
+std dev              1.834 ms   (312.9 μs .. 3.621 ms)
+variance introduced by outliers: 67% (severely inflated)
 
-benchmarking Produce/vector by length/100 ... took 11.91 s, total 591227 iterations
+benchmarking Produce/vector by length/100 ... took 11.79 s, total 486353 iterations
 benchmarked Produce/vector by length/100
-time                 1.766 μs   (1.655 μs .. 1.845 μs)
-                     0.994 R²   (0.982 R² .. 1.000 R²)
-mean                 1.704 μs   (1.689 μs .. 1.715 μs)
-std dev              22.63 ns   (14.54 ns .. 26.23 ns)
+time                 2.041 μs   (1.730 μs .. 2.368 μs)
+                     0.964 R²   (0.926 R² .. 0.998 R²)
+mean                 2.012 μs   (1.988 μs .. 2.048 μs)
+std dev              51.94 ns   (24.91 ns .. 82.30 ns)
 
 benchmarked Produce/vector by length/10000
-time                 231.0 μs   (185.1 μs .. 257.1 μs)
-                     0.939 R²   (0.767 R² .. 0.992 R²)
-mean                 227.8 μs   (224.1 μs .. 235.6 μs)
-std dev              8.808 μs   (5.094 μs .. 13.42 μs)
-
-benchmarking Produce/vector by length/1000000 ... took 6.290 s, total 56 iterations
-benchmarked Produce/vector by length/1000000
-time                 104.2 ms   (101.7 ms .. 106.9 ms)
-                     0.999 R²   (0.998 R² .. 1.000 R²)
-mean                 102.5 ms   (99.77 ms .. 107.2 ms)
-std dev              6.016 ms   (1.855 ms .. 10.33 ms)
-variance introduced by outliers: 18% (moderately inflated)
-
-benchmarking Reduce/unit by length/100 ... took 14.29 s, total 3965703 iterations
-benchmarked Reduce/unit by length/100
-time                 255.8 ns   (250.7 ns .. 258.7 ns)
-                     0.999 R²   (0.998 R² .. 1.000 R²)
-mean                 251.9 ns   (251.1 ns .. 252.5 ns)
-std dev              1.079 ns   (930.7 ps .. 1.310 ns)
-
-benchmarking Reduce/unit by length/10000 ... took 8.160 s, total 36391 iterations
-benchmarked Reduce/unit by length/10000
-time                 26.85 μs   (26.68 μs .. 27.04 μs)
+time                 279.1 μs   (277.3 μs .. 281.9 μs)
                      1.000 R²   (1.000 R² .. 1.000 R²)
-mean                 26.94 μs   (26.92 μs .. 26.97 μs)
-std dev              44.28 ns   (25.39 ns .. 64.02 ns)
+mean                 281.6 μs   (281.2 μs .. 282.0 μs)
+std dev              689.1 ns   (506.7 ns .. 904.1 ns)
+
+benchmarking Produce/vector by length/1000000 ... took 6.605 s, total 56 iterations
+benchmarked Produce/vector by length/1000000
+time                 108.8 ms   (105.8 ms .. 111.4 ms)
+                     0.999 R²   (0.998 R² .. 1.000 R²)
+mean                 108.9 ms   (105.9 ms .. 115.3 ms)
+std dev              7.108 ms   (2.092 ms .. 11.87 ms)
+variance introduced by outliers: 19% (moderately inflated)
+
+benchmarking Reduce/unit by length/100 ... took 14.93 s, total 3965703 iterations
+benchmarked Reduce/unit by length/100
+time                 253.0 ns   (244.6 ns .. 259.4 ns)
+                     0.998 R²   (0.997 R² .. 1.000 R²)
+mean                 252.1 ns   (251.2 ns .. 252.9 ns)
+std dev              1.421 ns   (1.181 ns .. 1.723 ns)
+
+benchmarking Reduce/unit by length/10000 ... took 8.647 s, total 36391 iterations
+benchmarked Reduce/unit by length/10000
+time                 26.45 μs   (26.00 μs .. 26.99 μs)
+                     0.999 R²   (0.997 R² .. 1.000 R²)
+mean                 26.88 μs   (26.80 μs .. 26.96 μs)
+std dev              128.8 ns   (95.72 ns .. 155.7 ns)
 
 benchmarked Reduce/unit by length/1000000
-time                 4.867 ms   (4.838 ms .. 4.907 ms)
-                     1.000 R²   (1.000 R² .. 1.000 R²)
-mean                 4.947 ms   (4.933 ms .. 4.961 ms)
-std dev              36.85 μs   (27.98 μs .. 50.78 μs)
+time                 5.207 ms   (5.171 ms .. 5.253 ms)
+                     1.000 R²   (0.999 R² .. 1.000 R²)
+mean                 5.315 ms   (5.295 ms .. 5.334 ms)
+std dev              53.07 μs   (44.07 μs .. 65.13 μs)
 
 benchmarked Reduce/count by length/100
-time                 1.404 μs   (1.147 μs .. 1.759 μs)
-                     0.816 R²   (0.773 R² .. 0.915 R²)
-mean                 1.452 μs   (1.345 μs .. 1.579 μs)
-std dev              391.5 ns   (322.2 ns .. 439.4 ns)
-variance introduced by outliers: 93% (severely inflated)
+time                 1.740 μs   (1.296 μs .. 2.093 μs)
+                     0.789 R²   (0.686 R² .. 0.877 R²)
+mean                 1.564 μs   (1.441 μs .. 1.720 μs)
+std dev              459.8 ns   (417.2 ns .. 524.8 ns)
+variance introduced by outliers: 94% (severely inflated)
 
 benchmarked Reduce/count by length/10000
-time                 154.9 μs   (123.1 μs .. 189.2 μs)
-                     0.767 R²   (0.691 R² .. 0.847 R²)
-mean                 141.5 μs   (131.9 μs .. 156.8 μs)
-std dev              38.07 μs   (31.35 μs .. 43.82 μs)
-variance introduced by outliers: 92% (severely inflated)
+time                 142.3 μs   (114.3 μs .. 183.1 μs)
+                     0.740 R²   (0.643 R² .. 0.839 R²)
+mean                 139.1 μs   (128.4 μs .. 153.2 μs)
+std dev              38.77 μs   (28.81 μs .. 44.83 μs)
+variance introduced by outliers: 95% (severely inflated)
 
 benchmarked Reduce/count by length/1000000
-time                 16.71 ms   (12.35 ms .. 20.29 ms)
-                     0.769 R²   (0.581 R² .. 0.875 R²)
-mean                 15.95 ms   (14.43 ms .. 17.79 ms)
-std dev              4.176 ms   (3.836 ms .. 4.523 ms)
-variance introduced by outliers: 86% (severely inflated)
+time                 13.58 ms   (11.11 ms .. 16.75 ms)
+                     0.755 R²   (0.602 R² .. 0.885 R²)
+mean                 15.20 ms   (13.87 ms .. 16.86 ms)
+std dev              3.748 ms   (3.282 ms .. 4.248 ms)
+variance introduced by outliers: 87% (severely inflated)
 
 benchmarked Reduce/list by length/100
-time                 1.937 μs   (1.781 μs .. 2.114 μs)
-                     0.882 R²   (0.814 R² .. 0.942 R²)
-mean                 2.901 μs   (2.698 μs .. 3.068 μs)
-std dev              606.3 ns   (542.8 ns .. 760.4 ns)
-variance introduced by outliers: 88% (severely inflated)
+time                 2.774 μs   (2.237 μs .. 3.200 μs)
+                     0.886 R²   (0.859 R² .. 0.933 R²)
+mean                 2.669 μs   (2.513 μs .. 2.830 μs)
+std dev              550.3 ns   (505.0 ns .. 582.0 ns)
+variance introduced by outliers: 89% (severely inflated)
 
 benchmarked Reduce/list by length/10000
-time                 447.1 μs   (433.2 μs .. 462.9 μs)
-                     0.993 R²   (0.989 R² .. 0.996 R²)
-mean                 457.0 μs   (450.8 μs .. 463.5 μs)
-std dev              22.27 μs   (19.98 μs .. 25.34 μs)
-variance introduced by outliers: 29% (moderately inflated)
+time                 433.0 μs   (424.9 μs .. 443.1 μs)
+                     0.995 R²   (0.991 R² .. 0.998 R²)
+mean                 464.6 μs   (457.3 μs .. 472.1 μs)
+std dev              24.43 μs   (22.14 μs .. 26.87 μs)
+variance introduced by outliers: 32% (moderately inflated)
 
-benchmarking Reduce/list by length/1000000 ... took 11.22 s, total 56 iterations
+benchmarking Reduce/list by length/1000000 ... took 11.79 s, total 56 iterations
 benchmarked Reduce/list by length/1000000
-time                 197.1 ms   (194.1 ms .. 200.6 ms)
-                     0.999 R²   (0.998 R² .. 1.000 R²)
-mean                 207.8 ms   (202.7 ms .. 220.4 ms)
-std dev              14.03 ms   (3.664 ms .. 23.08 ms)
+time                 206.9 ms   (201.7 ms .. 211.8 ms)
+                     0.999 R²   (0.997 R² .. 1.000 R²)
+mean                 218.5 ms   (213.0 ms .. 239.4 ms)
+std dev              15.52 ms   (3.987 ms .. 25.50 ms)
 variance introduced by outliers: 19% (moderately inflated)
 
 benchmarked Reduce/fold (Foldl.sum) by length/100
-time                 1.248 μs   (1.065 μs .. 1.521 μs)
-                     0.784 R²   (0.701 R² .. 0.877 R²)
-mean                 1.472 μs   (1.361 μs .. 1.601 μs)
-std dev              392.6 ns   (320.8 ns .. 442.1 ns)
+time                 1.615 μs   (1.302 μs .. 2.037 μs)
+                     0.765 R²   (0.680 R² .. 0.858 R²)
+mean                 1.544 μs   (1.408 μs .. 1.694 μs)
+std dev              426.5 ns   (370.3 ns .. 463.4 ns)
 variance introduced by outliers: 92% (severely inflated)
 
 benchmarked Reduce/fold (Foldl.sum) by length/10000
-time                 133.1 μs   (104.4 μs .. 169.7 μs)
-                     0.721 R²   (0.626 R² .. 0.817 R²)
-mean                 168.4 μs   (153.8 μs .. 180.8 μs)
-std dev              42.12 μs   (38.60 μs .. 45.09 μs)
-variance introduced by outliers: 92% (severely inflated)
+time                 111.7 μs   (97.33 μs .. 135.0 μs)
+                     0.764 R²   (0.695 R² .. 0.833 R²)
+mean                 173.1 μs   (159.2 μs .. 184.0 μs)
+std dev              43.51 μs   (39.64 μs .. 46.42 μs)
+variance introduced by outliers: 93% (severely inflated)
 
 benchmarked Reduce/fold (Foldl.sum) by length/1000000
-time                 17.80 ms   (13.73 ms .. 22.81 ms)
-                     0.825 R²   (0.633 R² .. 0.971 R²)
-mean                 17.52 ms   (15.69 ms .. 19.32 ms)
-std dev              4.150 ms   (3.345 ms .. 4.611 ms)
-variance introduced by outliers: 85% (severely inflated)
+time                 12.73 ms   (11.88 ms .. 14.61 ms)
+                     0.876 R²   (0.746 R² .. 0.990 R²)
+mean                 12.46 ms   (11.97 ms .. 13.97 ms)
+std dev              2.141 ms   (1.196 ms .. 4.042 ms)
+variance introduced by outliers: 76% (severely inflated)
 
 benchmarked Transduce/take by length/100
-time                 1.761 μs   (1.389 μs .. 2.105 μs)
-                     0.815 R²   (0.739 R² .. 0.883 R²)
-mean                 1.671 μs   (1.541 μs .. 1.817 μs)
-std dev              422.0 ns   (386.7 ns .. 450.8 ns)
+time                 2.124 μs   (1.721 μs .. 2.545 μs)
+                     0.834 R²   (0.783 R² .. 0.902 R²)
+mean                 1.988 μs   (1.843 μs .. 2.151 μs)
+std dev              539.8 ns   (412.3 ns .. 759.4 ns)
 variance introduced by outliers: 92% (severely inflated)
 
 benchmarked Transduce/take by length/10000
-time                 132.3 μs   (112.9 μs .. 169.3 μs)
-                     0.745 R²   (0.680 R² .. 0.835 R²)
-mean                 185.9 μs   (173.0 μs .. 198.4 μs)
-std dev              46.11 μs   (39.32 μs .. 61.31 μs)
-variance introduced by outliers: 92% (severely inflated)
+time                 217.0 μs   (177.5 μs .. 261.9 μs)
+                     0.849 R²   (0.812 R² .. 0.906 R²)
+mean                 194.7 μs   (183.0 μs .. 209.3 μs)
+std dev              42.79 μs   (34.32 μs .. 49.25 μs)
+variance introduced by outliers: 89% (severely inflated)
 
 benchmarked Transduce/take by length/1000000
-time                 16.49 ms   (12.69 ms .. 21.26 ms)
-                     0.809 R²   (0.680 R² .. 0.935 R²)
-mean                 17.37 ms   (15.66 ms .. 18.78 ms)
-std dev              3.925 ms   (3.549 ms .. 4.362 ms)
-variance introduced by outliers: 81% (severely inflated)
+time                 16.80 ms   (14.96 ms .. 19.28 ms)
+                     0.850 R²   (0.693 R² .. 0.990 R²)
+mean                 18.42 ms   (17.38 ms .. 20.13 ms)
+std dev              3.444 ms   (2.264 ms .. 4.549 ms)
+variance introduced by outliers: 76% (severely inflated)
 ```
